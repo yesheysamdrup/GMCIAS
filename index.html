@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fetch & Submit Data</title>
+  <style>
+    /* Container for the entire page */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh; /* Full height of the screen */
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Fixed top section (logo and heading) */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background-color: #f8f8f8;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #ddd;
+      z-index: 10;
+    }
+
+    /* Logo in the header */
+    .header img {
+      max-width: 150px; /* Adjust logo size */
+      height: auto;
+    }
+
+    /* Form container with margin for the header */
+    .form-container {
+      margin-top: 120px; /* Adjust to the height of the fixed header */
+      padding: 20px;
+      overflow-y: auto; /* Allow the form content to scroll */
+      flex-grow: 1; /* Take remaining space in the viewport */
+    }
+
+    /* Form box styles */
+    .box {
+      border: 2px solid #000;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 500px; /* You can adjust the width as needed */
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .box h1 {
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .box label {
+      font-size: 14px;
+    }
+
+    .box input, .box select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .box button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .box button:hover {
+      background-color: #45a049;
+    }
+    /* .checkbox-container {
+        display: flex;
+        gap: 20px; /* Adds spacing between the checkboxes */
+        align-items: center;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+        margin: 0; /* Removes default margin around checkboxes */
+        } */
+
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <img src="images/GMC-logo.png" alt="Logo" style="max-width: 150px; height: auto; display: block; margin: 0 auto 20px;">
+    <h1>Retrieve Thram Details for Integrated Assessment Survey</h1>
+    <label for="cid">1. Enter CID:</label>
+    <input type="text" id="cid" name="cid" required><br>
+
+    <form id="dataForm">
+      <label for="name">2. Name:</label>
+      <input type="text" id="name" name="name" disabled><br>
+
+      <label for="plotID">3. Plot ID:</label>
+      <input type="text" id="plotID" name="plotID" disabled><br>
+      
+      <label for="contact">4. Contact:</label>
+      <input type="text" id="contact" name="contact"><br>
+            <label>5. Aware of GMC:</label>
+                 <input type="radio" id="gmcYes" name="awareOfGMC" value="Yes" required>
+                <label for="gmcYes">Yes</label>
+                <input type="radio" id="gmcNo" name="awareOfGMC" value="No" required>
+                <label for="gmcNo">No</label><br>
+            <label>6. Aware of Relocation:</label>
+                <input type="radio" id="reYes" name="awareOfRe" value="Yes" required>
+                <label for="reYes">Yes</label>
+                <input type="radio" id="reNo" name="awareOfRe" value="No" required>
+                <label for="reNo">No</label><br>
+            <label>7. Do you have Alternative to place Stay:</label>
+                <input type="radio" id="altplYes" name="altpl" value="Yes" required>
+                <label for="altplYes">Yes</label>
+                <input type="radio" id="altplNo" name="altpl" value="No" required>
+                <label for="altplNo">No</label><br>     
+      <!-- Dzongkhag dropdown initially hidden -->
+      <div id="dzongkhagContainer" style="display: none;">
+        <label>8. If Yes, specify Dzongkhag:</label><br>
+        <label>Dzongkhag:</label>
+        <select id="dzongkhagPreference">
+          <option value="3">Chhukha</option>
+          <option value="8">Dagana</option>
+          <option value="6">Gasa</option>
+          <option value="1">Haa</option>
+          <option value="10">Bumthang</option>
+          <option value="12">Lhuentse</option>
+          <option value="13">Mongar</option>
+          <option value="2">Paro</option>
+          <option value="15">Pemagatshel</option>
+          <option value="5">Punakha</option>
+          <option value="16">Samdrup Jongkhar</option>
+          <option value="19">Samtse</option>
+          <option value="17">Sarpang</option>
+          <option value="4">Thimphu</option>
+          <option value="14">Trashigang</option>
+          <option value="20">Trashiyangtse</option>
+          <option value="9">Trongsa</option>
+          <option value="18">Tsirang</option>
+          <option value="7">Wangdue Phodrang</option>
+          <option value="11">Zhemgang</option>
+          <option value="21">None</option>
+        </select><br><br>
+      </div>
+     <div id="rssameplContainer" style="display: none;">
+        <label>9. Will you accept to resettle within same community in new location?:</label>
+        <input type="radio" id="rssameplYes" name="rssamepl" value="Yes"  required>
+        <label for="rssameplYes">Yes</label>
+        <input type="radio" id="rssameplNo" name="rssamepl" value="No" required>
+        <label for="rssameplNo">No</label><br>
+    </div>
+    <label>10. Do you need Rentle Support?:</label>
+    <input type="radio" id="rentsupYes" name="rentsup" value="Yes"  required>
+    <label for="rentsupYes">Yes</label>
+    <input type="radio" id="rentsupNo" name="rentsup" value="No" required>
+    <label for="rentsupNo">No</label><br>
+
+    <label>11. Do you need Transportation Support?:</label>
+    <input type="radio" id="transsupYes" name="transsup" value="Yes"  required>
+    <label for="transsupYes">Yes</label>
+    <input type="radio" id="transsupNo" name="transsup" value="No" required>
+    <label for="transsupNo">No</label><br>
+
+    <label for="contact">12. House Hold Census Members:</label>
+    <input type="text" id="HHM" name="HHM"><br>
+
+    <label for="contact">13. Domicile:</label>
+    <input type="text" id="domi" name="domi"><br>
+
+    <label for="contact">14. None-Domicile:</label>
+    <input type="text" id="ndomi" name="ndomi"><br>
+
+    <label>15. Do you have Disability in your house members?:</label>
+    <input type="radio" id="disYes" name="disability" value="Yes"  required>
+    <label for="disYes">Yes</label>
+    <input type="radio" id="disNo" name="disability" value="No" required>
+    <label for="disNo">No</label><br>
+    <label for="contact">16. Spacify disability:</label>
+    <input type="text" id="sdis" name="sdis"><br>
+
+    <label>17. Religious Activity:</label>
+    <select id="reliact">
+        <option value="1">Daily</option>
+        <option value="2">Weekly</option>
+        <option value="3">Monthly</option>
+        <option value="4">Yearly</option>
+      </select><br><br>
+
+      <label for="studentaff">18. Student Affected:</label>
+      <input type="text" id="studentaff" name="studentaff"><br>
+  
+      <label>19. Are you aware of difference between Wet Land and Dry Land?:</label>
+      <input type="radio" id="wetdryYes" name="wetdry" value="Yes"  required>
+      <label for="wetdryYes">Yes</label>
+      <input type="radio" id="wetdryNo" name="wetdry" value="No" required>
+      <label for="wetdryNo">No</label><br>
+
+      <label>20. Do you know No Construction Zone?:</label>
+      <input type="radio" id="conzoneYes" name="conzone" value="Yes"  required>
+      <label for="conzoneYes">Yes</label>
+      <input type="radio" id="conzoneNo" name="conzone" value="No" required>
+      <label for="conzoneNo">No</label><br>
+
+      <label>21. Survey Team:</label>
+    <select id="team">
+        <option value="1">Team 1</option>
+        <option value="2">Team 2</option>
+        <option value="3">Team 3</option>
+        <option value="4">Team 4</option>
+      </select><br><br>
+
+      <script>
+        // Get the radio buttons and the Dzongkhag container
+        const altplYes = document.getElementById('altplYes');
+        const altplNo = document.getElementById('altplNo');
+        const dzongkhagContainer = document.getElementById('dzongkhagContainer');
+        const rssameplContainer = document.getElementById('rssameplContainer');
+        const rssameplYes = document.getElementById('rssameplYes');
+        const rssameplNo = document.getElementById('rssameplNo');
+      
+        // Add event listeners to show/hide Dzongkhag dropdown based on the radio selection
+        altplYes.addEventListener('change', function() {
+          if (altplYes.checked) {
+            dzongkhagContainer.style.display = 'block'; // Show Dzongkhag dropdown
+            rssameplContainer.style.display = 'none'; // Hide Acceptance of resettlement area in new place
+          }
+        });
+        altplNo.addEventListener('change', function() {
+          if (altplNo.checked) {
+            dzongkhagContainer.style.display = 'none'; // Hide Dzongkhag dropdown
+            rssameplContainer.style.display="block"; //Show Acceptance of resettlement area in new place
+          }
+        });
+      </script>
+      
+
+      <button type="button" id="submitBtn">Submit Data</button>
+    </form>
+
+    <div id="response"></div>
+  </div>
+
+  <script>
+    // Fetch data when CID is entered and focus leaves the field
+    document.getElementById('cid').addEventListener('blur', function() {
+      const cid = document.getElementById('cid').value.trim();
+
+      if (cid) {
+        fetch('http://localhost:3000/fetch-data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cid })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success') {
+            document.getElementById('name').value = data.data.name;
+            document.getElementById('plotID').value = data.data.plotID;
+            document.getElementById('response').innerText = '';
+          } else {
+            document.getElementById('response').innerText = data.message;
+            document.getElementById('name').value = '';
+            document.getElementById('plotID').value = '';
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          document.getElementById('response').innerText = 'An error occurred while fetching data.';
+        });
+      }
+    });
+
+    // Submit the fetched data to generalhouseholdinfo
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      const cid = document.getElementById('cid').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const plotID = document.getElementById('plotID').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const awareOfGMC = document.querySelector('input[name="awareOfGMC"]:checked')?.value.trim();
+      const awareOfRe = document.querySelector('input[name="awareOfRe"]:checked')?.value.trim();
+      const altpl = document.querySelector('input[name="altpl"]:checked')?.value;
+      const dzongkhagPreference = document.getElementById('dzongkhagPreference').value.trim();
+      const rssamepl = document.querySelector('input[name="rssamepl"]:checked')?.value.trim();
+      const rentsup = document.querySelector('input[name="rentsup"]:checked')?.value.trim();
+      const transsup = document.querySelector('input[name="transsup"]:checked')?.value.trim();
+      const HHM = document.getElementById('HHM').value.trim();
+      const domi = document.getElementById('domi').value.trim();
+      const ndomi = document.getElementById('ndomi').value.trim();
+      const disability = document.querySelector('input[name="disability"]:checked')?.value.trim();
+      const sdis = document.getElementById('sdis').value.trim();
+      const reliact = document.getElementById('reliact').value.trim();
+      const studentaff = document.getElementById('studentaff').value.trim();
+      const wetdry = document.querySelector('input[name="wetdry"]:checked')?.value.trim();
+      const conzone = document.querySelector('input[name="conzone"]:checked')?.value.trim();
+      const team = document.getElementById('team').value.trim();
+     
+      if (!cid || !name || !plotID || !contact || !awareOfGMC || !awareOfRe || !altpl || !dzongkhagPreference || !rssamepl || !rentsup || !transsup
+      || !HHM || !domi || !ndomi || !disability  || !sdis || !reliact  || !studentaff || !wetdry || !conzone || !team) {
+        document.getElementById('response').innerText = 'All fields must be filled!';
+        return;
+      }
+
+      fetch('http://localhost:3000/submit-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cid, name, plotID, contact, awareOfGMC, awareOfRe, altpl, dzongkhagPreference, rssamepl, rentsup, transsup, 
+            HHM, domi, ndomi, disability, sdis, reliact, studentaff, wetdry, conzone, team })
+      })
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('response').innerText = data.message;
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('response').innerText = 'An error occurred while submitting data.';
+      });
+    });
+  </script>
+
+</body>
+</html>
