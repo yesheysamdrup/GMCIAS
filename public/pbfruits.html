@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAS Fruits</title>
+    <style>
+        /* Basic reset */
+        body,
+        h1,
+        h2,
+        form,
+        table {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+            color: #34495e;
+        }
+
+        /* Form Styling */
+        form {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        input[type="text"],
+        select,
+        input[type="radio"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            display: inline-block;
+        }
+
+        .radio-label {
+            margin-right: 15px;
+        }
+
+        .radio-group {
+            display: flex; /* Use flexbox for horizontal alignment */
+            align-items: center; /* Center items vertically */
+            margin: 10px 0; /* Space out the groups vertically */
+            margin-bottom: 20px; /* Add space between radio groups and buttons */
+        }
+
+        .radio-group input[type="radio"] {
+            margin-right: 10px; /* Space between the radio button and label */
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            font-size: 1em;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        td {
+            background-color: #ecf0f1;
+        }
+
+        /* Response message styling */
+        #response {
+            margin-top: 20px;
+            padding: 10px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Enter CID of Plot owner to Fetch Thram Details</h1>
+    <form id="cidForm">
+        <label for="cid">CID:</label>
+        <input type="text" id="cid" name="cid" required>
+        <button type="submit">Fetch Data</button>
+    </form>
+
+    <h2>Thram Details (Click on Plot you want to capture the survey for FRUITS):</h2>
+    <table id="plotsTable">
+        <thead>
+            <tr>
+                <th>CID</th>
+                <th>Owner Name</th>
+                <th>Plot ID</th>
+                <th>Land Type</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h2>Integrated Assessment Survey - FRUITS:</h2>
+    <form id="plotDetailsForm">
+        <label for="plotID">1. Plot ID:</label>
+        <input type="text" id="plotID" name="plotID" readonly>
+        
+        <div>
+            <label>2. Fruit Name:</label>
+            <select name="fruitsname" id="fruitsname" onchange="handleFruitSelection()">
+                <option value="">-- Select Fruit --</option>
+                <option value="1">Apple</option>
+                <option value="2">Lime</option>
+                <option value="3">Litchi</option>
+                <option value="4">Mango</option>
+                <option value="5">Olive</option>
+                <option value="6">Orange</option>
+                <option value="7">Papaya</option>
+                <option value="8">Peach</option>
+                <option value="9">Pear</option>
+                <option value="10">Plum</option>
+                <option value="11">Pomegranate</option>
+                <option value="12">Apricot</option>
+                <option value="13">Pomelo</option>
+                <option value="14">Tree Tomato</option>
+                <option value="15">Bamboo4</option>
+                <option value="16">Bamboo2</option>
+                <option value="17">Walnut</option>
+                <option value="18">Coconut</option>
+                <option value="19">Persimmon</option>
+                <option value="20">Passion fruit</option>
+                <option value="21">Tamerind</option>
+                <option value="22">Sapota</option>
+                <option value="23">Areca nut</option>
+                <option value="24">Grapes</option>
+                <option value="25">Sugarcane</option>
+                <option value="26">Pineapple</option>
+                <option value="27">Watermelon</option>
+                <option value="28">Coffee</option>
+                <option value="29">Hazelnut</option>
+                <option value="30">Kiwi</option>
+                <option value="31">Strawberry</option>
+                <option value="32">Fodder Trees</option>
+                <option value="33">Dragon Fruit</option>
+                <option value="34">Avocado</option>
+                <option value="35">Custard Apple/Sugar Apple</option>
+                <option value="36">Rambutan Litchi</option>
+                <option value="37">Moringa</option>
+                <option value="38">Banana</option>
+                <option value="39">Cardamom</option>
+                <option value="40">Guava</option>
+                <option value="41">Jackfruit</option>
+                <option value="42">Lemon</option>
+            </select>
+        </div>
+        
+        <div id="otherfruitContainer" style="display: none;">
+            <label for="fruito">3. If other, Specify Fruits:</label>
+            <input type="text" id="fruito" name="fruito">
+        </div>
+        
+        <label>4. Total Number of fruit trees:</label>
+        <input type="text" id="fcount" name="fcount">
+        
+        <label>5. Is it supported by Million Fruit Tree Initiative?:</label>
+        <div class="radio-group">
+            <input type="radio" id="mfYes" name="mf" value="Yes" required>
+            <label for="mfYes">Yes</label>
+            <input type="radio" id="mfNo" name="mf" value="No" required>
+            <label for="mfNo">No</label>
+            <input type="radio" id="mfp" name="mf" value="Partially" required>
+            <label for="mfp">Partially</label>
+        </div>
+        
+        <label>6. Age of the fruit trees:</label>
+        <input type="text" id="age" name="age" oninput="handleFruitSelection()">
+        
+        <label>7. Total count of the fruit bearing trees:</label>
+        <input type="text" id="fbearing" name="fbearing" oninput="calculateAmount()">
+        
+        <label>8. Annual Income:</label>
+        <input type="text" id="annualincome" name="annualincome">
+        
+        <label>9. Are you?:</label>
+        <div class="radio-group">
+            <input type="radio" id="otYes" name="ot" value="Yes" required>
+            <label for="otYes">Owner</label>
+            <input type="radio" id="otNo" name="ot" value="No" required>
+            <label for="otNo">Tenant</label>
+        </div>
+        
+        <div id="cidcon" style="display: none;"> <!-- Updated to have ID and initially hidden -->
+            <label for="cid">10. CID:</label>
+            <input type="text" id="cid" name="cid">
+        </div>    
+
+        <label>11. Rate</label>
+        <input type="text" id="rate" name="rate" readonly>
+        
+        <label>12. Amount</label>
+        <input type="text" id="amt" name="amt" readonly><br>
+        
+        <label>Number of Fruit Bearing Trees * Rate (As of Age of Tree)</label>
+        
+        <label>13. Survey Team:</label>
+        <select id="team">
+            <option value="1">Team 1</option>
+            <option value="2">Team 2</option>
+            <option value="3">Team 3</option>
+            <option value="4">Team 4</option>
+        </select>
+        
+        <button type="button" id="submitBtn">Submit Data</button>
+        <button type="button" id="submitBack">HOME</button>
+
+        <div id="response"></div>
+    </form>
+
+    <script>
+        //Define URL for App link
+        //const API_URL = "https://926f-2405-d000-b10b-e93a-70ea-2091-a463-98a3.ngrok-free.app";
+        let API_URL;
+        async function fetchConfig() {
+            try {
+                const response = await fetch('/config');
+                const data = await response.json();
+                API_URL = data.BASE_URL; // Set the global API_URL variable
+                console.log(`API URL set to: ${API_URL}`); // Log for debugging
+            } catch (error) {
+                console.error("Failed to fetch API config:", error);
+                alert("Failed to initialize API URL.");
+            }
+        }
+        
+        // Fetch Data
+        fetchConfig().then(() => {
+            // Fetch Plot Data by CID
+            document.getElementById("cidForm").addEventListener("submit", async function (event) {
+                event.preventDefault();
+                const cid = document.getElementById("cid").value.trim();
+                if (!cid) {
+                    alert("Please enter a CID.");
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`${API_URL}/fetch-data`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ cid }),
+                    });
+
+                    const data = await response.json();
+                    if (data.status === 'success') {
+                        const tableBody = document.getElementById('plotsTable').getElementsByTagName('tbody')[0];
+                        tableBody.innerHTML = '';
+                        data.data.plots.forEach(plot => {
+                            const row = tableBody.insertRow();
+                            row.insertCell(0).textContent = data.data.cid;
+                            row.insertCell(1).textContent = data.data.name;
+                            row.insertCell(2).textContent = plot.plotID;
+                            row.insertCell(3).textContent = plot.landType;
+                            row.addEventListener('click', function () {
+                                document.getElementById('plotID').value = plot.plotID; // Click behavior for plot selection
+                            });
+                        });
+                    } else {
+                        alert('Error: ' + data.message);
+                    }
+                } catch (error) {
+                    console.error("Error fetching data:", error);
+                    alert("Failed to fetch data.");
+                }
+            });
+        });
+        
+        // Submit Data from Plot Details Form
+        document.getElementById("submitBtn").addEventListener("click", async function (event) {
+            event.preventDefault();
+            const formData = {
+                plotID: getValue('plotID'),
+                fruitname: getValue('fruitsname'),
+                fruito: getValue('fruito'),
+                fcount: getValue('fcount'),
+                mf: getCheckedValue('mf'),
+                age: getValue('age'),
+                fbearing: getValue('fbearing'),
+                annualincome: getValue('annualincome'),
+                ot: getCheckedValue('ot'),
+                cid: getValue('cid'),
+                rate: getValue('rate'),
+                amt: getValue('amt'),
+                team: getValue('team')
+            };
+
+            // Validate required fields
+            if (!formData.plotID) {
+                alert("Plot ID is required. Please click one above.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/submit-pbfruits`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(formData),
+                });
+
+                const result = await response.json();
+                document.getElementById("response").innerHTML = `<p style="color: ${result.status === "success" ? "green" : "red"};">${result.message}</p>`;
+
+                // Reset the form if successful
+                if (result.status === "success") {
+                    document.getElementById("plotDetailsForm").reset();
+                }
+            } catch (error) {
+                console.error("Error submitting data:", error);
+                alert("Failed to submit data. Please try again later.");
+            }
+        });
+
+        // Helper function to get values
+        const getValue = (id) => {
+            const element = document.getElementById(id);
+            return element ? element.value.trim() : '';
+        };
+
+        const getCheckedValue = (name) => {
+            const element = document.querySelector(`input[name="${name}"]:checked`);
+            return element ? element.value.trim() : '';
+        };
+
+        // Hard-coded fruit rates
+        const fruitsRate = {            
+        "1": [746.73, 1209.58, 2135.28, 2598.13, 3060.98, 6333.33], // Apple
+        "2": [450.51, 697.36, 944.22, 1191.07, 1252.78, 1643.12], // Lime
+        "3": [956.56, 1647.74, 2338.94, 3030.12, 3721.32, 5129.92], // Litchi
+        "4": [746.73, 1579.86, 2412.99, 3246.12, 4079.25, 6140.47], // Mango
+        "5": [549.25, 1166.38, 1783.52, 2092.08, 2246.37, 2807.96], // Lemon
+        "6": [703.53, 1444.09, 2184.65, 2925.21, 3665.77, 5507.91], // Olive
+        "7": [277.71, 347.14, 416.56, 439.71, 586.28, 586.28], // Papaya
+        "8": [573.94, 1004.39, 1434.83, 1726.43, 2567.27, 2610.48], // Peach
+        "9": [604.79, 1098.5, 1592.21, 2085.91, 2579.62, 3841.65], // Pear
+        "10": [647.99, 1197.24, 1746.49, 2295.73, 2844.98, 4242.79], // Plum
+        "11": [444.33, 826.96, 1209.58, 1592.21, 1789.69, 2406.82], // Pomegranate
+        "12": [765.25, 1314.5, 1863.74, 2412.99, 2962.24, 4389.36], // Apricot
+        "13": [581.65, 708.78, 1417.55, 2126.33, 2835.1, 3543.89], // Pomelo
+        "14": [167.39, 334.8, 502.19, 669.59, 669.59, 669.59], // Tree Tomato
+        "15": [15.38, 15.38, 15.38, 15.38, 61.51, 124.42], // Bamboo4
+        "16": [7.69, 7.69, 7.69, 7.69, 24, 50], // Bamboo2
+        "17": [1092.32, 1715.63, 2338.94, 2962.24, 3585.54, 5261.06], // Walnut
+        "18": [1432.9, 1845.3, 2157.57, 2369.75, 2481.81, 3583], // Coconut
+        "19": [1464.28, 1816.9, 2079.88, 2253.2, 2336.87, 3351.41], // Persimmon
+        "20": [679.84, 889.03, 1048.91, 0, 0, 0], // Passion fruit
+        "21": [826.28, 984.65, 1101.19, 1172.92, 1202.8, 1709.32], // Tamerind
+        "22": [930.86, 1080.28, 1187.86, 1250.61, 1271.53, 1795.99], // Sapota
+        "23": [265.37, 499.88, 672.68, 993.58, 1487.29, 2167.68], // Areca nut
+        "24": [307.79, 439.29, 533.41, 1016.03, 0, 0], // Grapes
+        "25": [17.85, 17.85, 0, 0, 0, 0], // Sugarcane
+        "26": [23.57, 23.57, 0, 0, 0, 0], // Pineapple
+        "27": [64.04, 64.04, 0, 0, 0, 0], // Watermelon
+        "28": [655.54, 768.11, 999.86, 1152.16, 1783.42, 0], // Coffee
+        "29": [329.29, 376.97, 427.09, 430.4, 721.98, 0], // Hazelnut
+        "30": [3423.37, 3718.03, 4148.43, 4800.66, 7270.52, 0], // Kiwi
+        "31": [17.65, 17.65, 17.65, 0, 0, 0], // Strawberry
+        "32": [110.36, 441.56, 772.52, 1103.6, 1434.68, 1699.54], // Fodder Trees
+        "33": [350, 1350, 3200, 0, 0, 0], // Dragon Fruit
+        "34": [654.16, 1147.87, 1641.57, 2073.57, 2628.98, 3517.66], // Avocado
+        "35": [100, 1250, 1700, 2100, 0, 0], // Custard Apple/Sugar Apple
+        "36": [1647.74, 2338.94, 3030.12, 3721.23, 5129.92, 0], // Rambutan Litchi
+        "37": [60, 1200, 0, 0, 0, 0], // Moringa
+        "38": [175.88, 268.45, 268.45, 0, 0, 0], // Banana
+        "39": [49.83, 73.42, 107.93, 139.13, 170.58, 477.31], // Cardamom
+        "40": [573.94, 888.67, 1203.41, 1518.15, 1832.88, 2298.82], // Guava
+        "41": [999.75, 1690.95, 2382.13, 3073.33, 3764.51, 5569.63], // Jackfruit
+        "42": [549.25, 1166.38, 1783.52, 2092.08, 2246.37, 2807.96], // Lemon
+        "43": [703.53, 1444.09, 2184.65, 2925.21, 3665.77, 5507.91], // Olive (another ID?)
+        // Add more if needed
+        }
+
+        // Handle the fruit selection
+        function handleFruitSelection() {
+            const fruitName = document.getElementById("fruitsname").value; // Get selected fruit
+            const age = parseInt(document.getElementById("age").value);
+            const rateInput = document.getElementById("rate");
+
+            if (fruitName && fruitsRate[fruitName]) {
+                const rates = fruitsRate[fruitName];
+
+                // Verify age input and set the rate
+                if (age >= 0 && age < rates.length) {
+                    rateInput.value = rates[age].toFixed(2); // Assign the appropriate rate
+                    calculateAmount(); // Recalculate amount if the rate is set
+                } else {
+                    rateInput.value = ''; // Clear rate for invalid age
+                    document.getElementById("amt").value = ''; // Clear amount
+                }
+            } else {
+                rateInput.value = ''; // Clear rate if no valid fruit selected
+                document.getElementById("amt").value = ''; // Clear amount if no valid fruit selected
+            }
+        }
+
+        // Calculate amount based on fbearing and rate
+        function calculateAmount() {
+            const fbearing = parseFloat(document.getElementById("fbearing").value);
+            const rate = parseFloat(document.getElementById("rate").value);
+            const amountInput = document.getElementById("amt");
+
+            if (!isNaN(fbearing) && !isNaN(rate)) {
+                const totalAmount = fbearing * rate;
+                amountInput.value = totalAmount.toFixed(2); // Show the amount with 2 decimal places
+            } else {
+                amountInput.value = ''; // Clear amount if inputs are invalid
+            }
+        }
+        
+        // Show/hide CID options based on owner or tenant
+        document.querySelectorAll('input[name="ot"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const cidcon = document.getElementById('cidcon');
+                
+                // Show/hide CID based on owner or tenant selection
+                if (this.value === 'Yes') { // Owner
+                    cidcon.style.display = 'none'; // Show CID input
+                } else { // Tenant
+                    cidcon.style.display = 'block'; // Hide CID input
+                }
+            });
+        });
+
+        // Call the function on page load to set the initial state
+        document.querySelectorAll('input[name="ot"]').forEach(radio => {
+            if (radio.checked) {
+                radio.dispatchEvent(new Event('change'));
+            }
+        });
+
+        document.getElementById('submitBack').addEventListener('click', function() {
+            window.location.href = 'index.html'; // Replace with your actual target URL
+        });
+    </script>
+</body>
+
+</html>
